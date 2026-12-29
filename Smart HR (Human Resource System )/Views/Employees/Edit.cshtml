@@ -1,0 +1,32 @@
+﻿@model Smart_HR__Human_Resource_System__.ViewModels.EmployeeFormViewModel
+
+<h2>Edit Employee</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger d-block mb-2"></span>
+
+    <label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email" class="text-danger d-block mb-2"></span>
+
+    <label asp-for="Phone" class="form-label"></label>
+    <input asp-for="Phone" class="form-control" />
+    <span asp-validation-for="Phone" class="text-danger d-block mb-2"></span>
+
+    <label asp-for="JoiningDate" class="form-label"></label>
+    <input asp-for="JoiningDate" class="form-control" />
+    <span asp-validation-for="JoiningDate" class="text-danger d-block mb-2"></span>
+
+    <label asp-for="DepartmentId" class="form-label">Department</label>
+    <select asp-for="DepartmentId" asp-items="Model.Departments" class="form-select">
+        <option value="0">Select Department</option>
+    </select>
+    <span asp-validation-for="DepartmentId" class="text-danger d-block mb-2"></span>
+
+    <button type="submit" class="btn btn-success">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
