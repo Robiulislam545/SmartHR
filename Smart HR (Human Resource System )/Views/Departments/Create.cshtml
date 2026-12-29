@@ -1,0 +1,9 @@
+﻿@model Smart_HR__Human_Resource_System__.Models.Department
+
+<h2>Add Department</h2>
+<form asp-action="Create" method="post">
+    <input asp-for="Name" class="form-control mb-2" placeholder="Department name" />
+    <span asp-validation-for="Name" class="text-danger d-block mb-2"></span>
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

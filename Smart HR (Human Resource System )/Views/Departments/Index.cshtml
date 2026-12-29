@@ -1,0 +1,22 @@
+﻿@model List<Smart_HR__Human_Resource_System__.Models.Department>
+
+<h2>Departments</h2>
+<p class="text-danger">@TempData["Error"]</p>
+<a asp-action="Create" class="btn btn-primary mb-3">Add Department</a>
+
+<table class="table table-bordered">
+    <tr><th>Name</th><th>Action</th></tr>
+    @foreach (var d in Model)
+    {
+        <tr>
+            <td>@d.Name</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@d.Id" class="btn btn-sm btn-warning">Edit</a>
+                <form asp-action="Delete" asp-route-id="@d.Id" method="post" class="d-inline"
+                      onsubmit="return confirm('Delete?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
