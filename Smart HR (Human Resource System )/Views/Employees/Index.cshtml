@@ -1,7 +1,10 @@
 ﻿@model List<Smart_HR__Human_Resource_System__.Models.Employee>
 
 <h2>Employees</h2>
-<a asp-action="Create" class="btn btn-primary mb-3">Add Employee</a>
+@if (User.IsInRole("Admin"))
+{
+    <a asp-action="Create" class="btn btn-primary mb-3">Add Employee</a>
+}
 
 <form asp-action="Index" method="get" class="d-flex gap-2 mb-3">
     <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Name or email" />
@@ -21,12 +24,15 @@
             <td>@e.Department?.Name</td>
             <td>
                 <a asp-action="Details" asp-route-id="@e.Id" class="btn btn-sm btn-info">Details</a>
-                <a asp-action="Edit" asp-route-id="@e.Id" class="btn btn-sm btn-warning">Edit</a>
-                <form asp-action="Delete" asp-route-id="@e.Id" method="post" class="d-inline"
-                      onsubmit="return confirm('Delete?');">
-                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                </form>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@e.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@e.Id" method="post" class="d-inline"
+                          onsubmit="return confirm('Delete?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                }
             </td>
         </tr>
     }
-</table>
+</table> 

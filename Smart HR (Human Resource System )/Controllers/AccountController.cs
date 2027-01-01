@@ -38,7 +38,7 @@ namespace Smart_HR__Human_Resource_System__.Controllers
 
             return View(model);
         }
-
+        public IActionResult AccessDenied() => View();
         public IActionResult Login() => View();
 
         [HttpPost, ValidateAntiForgeryToken]

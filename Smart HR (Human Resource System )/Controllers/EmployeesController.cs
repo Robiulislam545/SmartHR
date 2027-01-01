@@ -27,9 +27,11 @@ namespace Smart_HR__Human_Resource_System__.Controllers
             return employee == null ? NotFound() : View(employee);
         }
 
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create() =>
             View(new EmployeeFormViewModel { Departments = await DepartmentListAsync() });
 
+        [Authorize(Roles = "Admin")]
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(EmployeeFormViewModel model)
         {
@@ -43,6 +45,7 @@ namespace Smart_HR__Human_Resource_System__.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id)
         {
             var e = await _service.GetByIdAsync(id);
@@ -60,6 +63,7 @@ namespace Smart_HR__Human_Resource_System__.Controllers
             });
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(EmployeeFormViewModel model)
         {
@@ -73,6 +77,7 @@ namespace Smart_HR__Human_Resource_System__.Controllers
             return updated ? RedirectToAction(nameof(Index)) : NotFound();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
         {
@@ -85,4 +90,4 @@ namespace Smart_HR__Human_Resource_System__.Controllers
                 .Select(d => new SelectListItem(d.Name, d.Id.ToString()))
                 .ToList();
     }
-}
+} 

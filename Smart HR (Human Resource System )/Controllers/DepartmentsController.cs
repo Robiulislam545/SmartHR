@@ -1,4 +1,4 @@
-﻿
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Smart_HR__Human_Resource_System__.Data;
@@ -6,6 +6,7 @@ using Smart_HR__Human_Resource_System__.Models;
 
 namespace Smart_HR__Human_Resource_System__.Controllers
 {
+    [Authorize]
     public class DepartmentsController : Controller
     {
         private readonly ApplicationDbContext _db;
@@ -15,8 +16,10 @@ namespace Smart_HR__Human_Resource_System__.Controllers
         public async Task<IActionResult> Index() =>
             View(await _db.Departments.ToListAsync());
 
+        [Authorize(Roles = "Admin")]
         public IActionResult Create() => View();
 
+        [Authorize(Roles = "Admin")]
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Name")] Department department)
         {
@@ -27,12 +30,14 @@ namespace Smart_HR__Human_Resource_System__.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id)
         {
             var department = await _db.Departments.FindAsync(id);
             return department == null ? NotFound() : View(department);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit([Bind("Id,Name")] Department department)
         {
@@ -43,6 +48,7 @@ namespace Smart_HR__Human_Resource_System__.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
         {

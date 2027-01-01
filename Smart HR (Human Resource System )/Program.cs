@@ -11,13 +11,30 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Identity: user, password, role
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 
 var app = builder.Build();
+
+// Admin role তৈরি করে, আর AdminEmail-এর user-কে Admin বানায়
+using (var scope = app.Services.CreateScope())
+{
+    var roles = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+    var users = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+
+    if (!await roles.RoleExistsAsync("Admin"))
+        await roles.CreateAsync(new IdentityRole("Admin"));
+
+    var email = app.Configuration["AdminEmail"];
+    if (!string.IsNullOrWhiteSpace(email))
+    {
+        var user = await users.FindByEmailAsync(email);
+        if (user != null && !await users.IsInRoleAsync(user, "Admin"))
+            await users.AddToRoleAsync(user, "Admin");
+    }
+}
 
 if (!app.Environment.IsDevelopment())
 {
@@ -28,8 +45,8 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
-app.UseAuthentication();   // আপনি কে
-app.UseAuthorization();    // আপনি কী করতে পারবেন
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapStaticAssets();
 
@@ -38,4 +55,4 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-app.Run();
+app.Run(); 
